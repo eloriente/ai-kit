@@ -45,6 +45,12 @@ Agents work the same way: copy `agents/<name>.md` into `<project>/.claude/agents
 | Agent | `a11y-reviewer` | Audit UI changes against WCAG 2.2 AA and project a11y rules | ✅ Done |
 | Agent | `test-writer` | Write tests in the repo's own framework and style | ✅ Done |
 | Agent | `security-reviewer` | Defensive review of code, config, infra and dependencies | ✅ Done |
+| Agent | `code-reviewer` | General diff review: correctness, regressions, tests, conventions | ✅ Done |
+| Agent | `debugger` | Reproduce, isolate the root cause and propose a minimal fix | ✅ Done |
+| Skill | `commit-and-pr` | Conventional Commit messages and PR descriptions from the diff | ✅ Done |
+| Rules | `testing`, `security`, `git-workflow` | Editable rule templates for `.claude/rules/` | ✅ Done |
+| Agent | `refactorer` | Small, test-verified refactors | ⬜ Planned |
+| Skill | `changelog-writer`, `migration-planner`, `incident-postmortem`, `api-docs` | Release notes, upgrade plans, postmortems, endpoint docs | ⬜ Planned |
 
 ## Authoring guidelines
 
