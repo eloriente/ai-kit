@@ -56,6 +56,9 @@ Agents work the same way: copy `agents/<name>.md` into `<project>/.claude/agents
 | Skill | `migration-planner` | Plan migrations and major upgrades with impact, steps, risks and rollback | ✅ Done |
 | Skill | `incident-postmortem` | Blameless postmortems from incident evidence, with action items | ✅ Done |
 | Skill | `api-docs` | API reference docs grounded in the code, with drift detection | ✅ Done |
+| Agent | `db-reviewer` | Back-end: migrations, schema, indexes, queries, transactions and data-loss risks | ✅ Done |
+| Agent | `api-reviewer` | Back-end: API contract design and backward compatibility | ✅ Done |
+| Rules | `api-design`, `database` | Back-end rule templates for `.claude/rules/` | ✅ Done |
 | Agent | `dependency-auditor` | Outdated, vulnerable, unused or risky dependencies and licenses | ✅ Done |
 
 ## Authoring guidelines
