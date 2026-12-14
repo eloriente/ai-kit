@@ -58,7 +58,11 @@ Agents work the same way: copy `agents/<name>.md` into `<project>/.claude/agents
 | Skill | `api-docs` | API reference docs grounded in the code, with drift detection | ✅ Done |
 | Agent | `db-reviewer` | Back-end: migrations, schema, indexes, queries, transactions and data-loss risks | ✅ Done |
 | Agent | `api-reviewer` | Back-end: API contract design and backward compatibility | ✅ Done |
-| Rules | `api-design`, `database` | Back-end rule templates for `.claude/rules/` | ✅ Done |
+| Agent | `observability-reviewer` | Back-end: logging, metrics, tracing, health checks and operability gaps | ✅ Done |
+| Agent | `perf-analyzer` | Back-end: bottlenecks, I/O, concurrency and caching, with evidence level | ✅ Done |
+| Skill | `runbook-writer` | Operational runbooks grounded in code and deployment files | ✅ Done |
+| Skill | `api-contract-check` | Spec vs code drift and breaking changes between contract versions | ✅ Done |
+| Rules | `api-design`, `database`, `error-handling-logging` | Back-end rule templates for `.claude/rules/` | ✅ Done |
 | Agent | `dependency-auditor` | Outdated, vulnerable, unused or risky dependencies and licenses | ✅ Done |
 
 ## Authoring guidelines
