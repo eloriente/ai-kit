@@ -1,0 +1,55 @@
+# Authoring guide
+
+How to add agents, skills and rules to ai-kit so they stay consistent. Complements the "Authoring guidelines" in the README.
+
+## Which artifact to create
+
+| Need | Use | Why |
+|---|---|---|
+| A repeatable procedure with templates, run in the main conversation | **Skill** | Loaded on demand by its `description`; the user keeps full context |
+| An isolated task with its own tools and a focused report | **Agent** | Separate context window and restricted `tools`; returns one result |
+| A standing instruction for certain files | **Rule** (`rules/`) | Path-scoped; always applies when matching files are touched |
+| A default for every session | `CLAUDE.md` | Loaded each session; keep it short |
+
+Rule of thumb: if it reads files and reports (reviews, diagnosis), make it a read-only agent; if it produces a document from a template, make it a skill.
+
+## Skills
+
+Folder `skills/<name>/` with a `SKILL.md`; optional `templates/` and `references/`.
+
+- Frontmatter: `name` (matches the folder) and `description`.
+- The `description` decides when the skill triggers: say what it does, **when to use it** (phrases a user would say) and what it is *not* for, pointing to the sibling skill instead.
+- Body sections used across the kit: `Principles`, `Modes` (if several), `Workflow`, `Report`.
+- Put long or reusable material in `templates/` or `references/` and link it; keep `SKILL.md` scannable.
+
+## Agents
+
+Single file `agents/<name>.md`.
+
+- Frontmatter: `name`, `description` (when to use + boundaries), `tools` (the minimum), `model: inherit`.
+- One responsibility. If it needs another agent's job, name that agent and stop.
+- Read-only by default: reviewers and advisors get `Read, Glob, Grep, Bash` (plus web tools only if needed). Grant `Write`/`Edit` only to agents that must change files.
+- Body: a one-line role, `Operating rules`, `Workflow`, an explicit `Output format`.
+
+## Rules
+
+File `rules/<topic>.md` with optional `paths` globs in the frontmatter. They are **templates**: bracketed items (`[framework]`) are filled in per repo, preferably by `repo-conventions`, and rules the repo doesn't follow are deleted.
+
+## Shared principles
+
+- **Project-agnostic.** No stack, product or path assumptions; discover from the repo.
+- **Evidence over guesses.** Claims cite `path:line`, a command output or a source; uncertain ones are marked `(unverified)`.
+- **Repo conventions win** over the kit's defaults and over generic best practice.
+- **Git is the user's.** Nothing here commits, pushes, branches or opens PRs; agents propose the commands.
+- **Say what wasn't verified.** Every report lists checks that were run and those that weren't.
+- **English only** in the files; the agent replies in the user's language.
+
+## Checklist before adding something
+
+- [ ] Doesn't duplicate an existing skill/agent (check the README roadmap); boundaries stated both ways.
+- [ ] `description` makes the trigger and the non-goals clear.
+- [ ] `tools` list is minimal.
+- [ ] Output format is explicit and omits empty sections.
+- [ ] No project-specific names, paths or secrets.
+- [ ] README roadmap updated.
+- [ ] Tried on a real repo and the result matched the described behavior.

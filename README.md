@@ -10,7 +10,7 @@ ai-kit/
 ├── skills/            # Skills: one folder per skill, each with a SKILL.md
 ├── agents/            # Subagents: one .md file per agent
 ├── rules/             # Reusable, path-scoped rule templates
-└── docs/              # Design notes and decisions
+└── docs/              # Authoring guide, design notes and decisions
 ```
 
 ## Installation
@@ -49,8 +49,10 @@ Agents work the same way: copy `agents/<name>.md` into `<project>/.claude/agents
 | Agent | `debugger` | Reproduce, isolate the root cause and propose a minimal fix | ✅ Done |
 | Skill | `commit-and-pr` | Conventional Commit messages and PR descriptions from the diff | ✅ Done |
 | Rules | `testing`, `security`, `git-workflow` | Editable rule templates for `.claude/rules/` | ✅ Done |
-| Agent | `refactorer` | Small, test-verified refactors | ⬜ Planned |
-| Skill | `changelog-writer`, `migration-planner`, `incident-postmortem`, `api-docs` | Release notes, upgrade plans, postmortems, endpoint docs | ⬜ Planned |
+| Agent | `refactorer` | Small, test-verified refactors that preserve behavior | ✅ Done |
+| Skill | `changelog-writer` | Changelog and release notes from git history | ✅ Done |
+| Docs | `docs/authoring-guide.md` | How to add agents, skills and rules consistently | ✅ Done |
+| Skill | `migration-planner`, `incident-postmortem`, `api-docs` | Upgrade plans, postmortems, endpoint docs | ⬜ Planned |
 
 ## Authoring guidelines
 
