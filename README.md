@@ -52,7 +52,11 @@ Agents work the same way: copy `agents/<name>.md` into `<project>/.claude/agents
 | Agent | `refactorer` | Small, test-verified refactors that preserve behavior | ✅ Done |
 | Skill | `changelog-writer` | Changelog and release notes from git history | ✅ Done |
 | Docs | `docs/authoring-guide.md` | How to add agents, skills and rules consistently | ✅ Done |
-| Skill | `migration-planner`, `incident-postmortem`, `api-docs` | Upgrade plans, postmortems, endpoint docs | ⬜ Planned |
+| Skill | `kanban-prioritizer` | Read any Kanban board/backlog and propose a prioritized order, risks and quick wins | ✅ Done |
+| Skill | `migration-planner` | Plan migrations and major upgrades with impact, steps, risks and rollback | ✅ Done |
+| Skill | `incident-postmortem` | Blameless postmortems from incident evidence, with action items | ✅ Done |
+| Skill | `api-docs` | API reference docs grounded in the code, with drift detection | ✅ Done |
+| Agent | `dependency-auditor` | Outdated, vulnerable, unused or risky dependencies and licenses | ✅ Done |
 
 ## Authoring guidelines
 
