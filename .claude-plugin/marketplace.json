@@ -1,0 +1,12 @@
+{
+  "name": "ai-kit",
+  "description": "ai-kit: portable agents and skills for Claude Code",
+  "owner": { "name": "eloriente" },
+  "plugins": [
+    {
+      "name": "ai-kit",
+      "source": "./",
+      "description": "13 agents and 12 skills: reviewers (code, security, a11y, db, api, observability, perf, dependencies), debugger, refactorer, commit-and-pr, changelog, ADRs, postmortems, migrations and more"
+    }
+  ]
+}

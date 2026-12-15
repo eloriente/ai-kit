@@ -6,6 +6,8 @@ A portable toolkit of agents, skills and instructions for Claude Code (with an e
 
 ```
 ai-kit/
+├── .claude-plugin/    # Claude Code plugin + marketplace manifests (install without copying)
+├── .github/plugin/    # Copilot plugin marketplace manifest (points to copilot/plugin)
 ├── CLAUDE.md          # Base working instructions (copy/merge into a project)
 ├── skills/            # Skills: one folder per skill, each with a SKILL.md
 ├── agents/            # Subagents: one .md file per agent
@@ -16,6 +18,8 @@ ai-kit/
 ```
 
 ## Installation
+
+Short version: in Claude Code run `/plugin marketplace add eloriente/ai-kit` then `/plugin install ai-kit@ai-kit`. For the Claude and GitHub Copilot apps (plugin, per-project and global setups) see [docs/integration.md](docs/integration.md). Manual copy:
 
 Copy what you need into the target project's `.claude/` folder (or `~/.claude/` to use it in every project).
 
@@ -36,7 +40,9 @@ Agents work the same way: copy `agents/<name>.md` into `<project>/.claude/agents
 
 ## Use with GitHub Copilot
 
-`copilot/` is a ready-to-use Copilot version of the kit, generated from the Claude sources by `scripts/export-copilot.py`. Copy it into your project:
+App-level setup (project vs global, instructions, how to verify): [docs/integration.md](docs/integration.md).
+
+`copilot/` is a ready-to-use Copilot version of the kit, generated from the Claude sources by `scripts/export-copilot.py`. Easiest: add this repo as a plugin marketplace in the Copilot app (see [docs/integration.md](docs/integration.md)). Or copy it into your project:
 
 macOS / Linux:
 ```bash
@@ -56,6 +62,7 @@ Pick only what you need (`agents/`, `skills/`, `instructions/`, `copilot-instruc
 | `skills/<n>/` | `skills/<n>/` | Copied as is (same `SKILL.md` format) |
 | `rules/<n>.md` | `instructions/<n>.instructions.md` | `paths:` becomes `applyTo:` (braces expanded) |
 | `CLAUDE.md` | `copilot-instructions.md` | Merge into the project's own file if it has one |
+| agents + skills | `plugin/` | Agent Plugins 1.0 plugin (`plugin.json`, `skills/`, `com.github.copilot/agents/`); listed by `.github/plugin/marketplace.json` |
 
 Caveats:
 - Based on GitHub's and VS Code's docs; not yet run in Copilot itself, so check it in your Copilot surface (VS Code, CLI, cloud agent). Custom agents are in public preview on some IDEs.
@@ -66,8 +73,8 @@ Caveats:
 **Maintainers:** never edit `copilot/` by hand. After changing `agents/`, `skills/`, `rules/` or `CLAUDE.md`, regenerate and verify:
 
 ```bash
-rm -rf copilot/.github && python3 scripts/export-copilot.py copilot --only agents,skills,rules,base
-python3 scripts/export-copilot.py copilot --only agents,skills,rules,base --check   # exit 1 if out of sync
+rm -rf copilot/.github copilot/plugin && python3 scripts/export-copilot.py copilot --only all
+python3 scripts/export-copilot.py copilot --only all --check   # exit 1 if out of sync
 ```
 
 ## Roadmap

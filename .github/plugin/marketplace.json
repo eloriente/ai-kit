@@ -1,0 +1,14 @@
+{
+  "name": "ai-kit",
+  "owner": { "name": "eloriente" },
+  "metadata": {
+    "description": "ai-kit: portable agents and skills for GitHub Copilot"
+  },
+  "plugins": [
+    {
+      "name": "ai-kit",
+      "description": "13 agents and 12 skills: reviewers (code, security, a11y, db, api, observability, perf, dependencies), debugger, refactorer, commit-and-pr, changelog, ADRs, postmortems, migrations and more",
+      "source": "./copilot/plugin"
+    }
+  ]
+}

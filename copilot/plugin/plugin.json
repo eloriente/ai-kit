@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-kit",
+  "description": "Portable agents and skills for everyday engineering work: code and back-end review, debugging, refactoring, commits and PRs, postmortems, migrations and more.",
+  "author": {
+    "name": "eloriente"
+  },
+  "repository": "https://github.com/eloriente/ai-kit",
+  "keywords": [
+    "code-review",
+    "backend",
+    "agents",
+    "skills"
+  ]
+}

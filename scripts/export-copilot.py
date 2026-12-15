@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""Export ai-kit to GitHub Copilot's layout (stdlib only, cross-platform).
+"""Export ai-kit to GitHub Copilot's formats (stdlib only, cross-platform).
 
-    python3 scripts/export-copilot.py <target-project> [--only agents,skills,rules,base]
+    python3 scripts/export-copilot.py <target> [--only agents,skills,rules,base,plugin | all]
                                       [--dry-run] [--force] [--check]
 
-Mapping (source -> target, relative to <target-project>):
-    agents/<n>.md              -> .github/agents/<n>.agent.md        (drops `model: inherit`,
-                                                                       points instruction-file
-                                                                       references at Copilot's)
-    skills/<n>/**              -> .github/skills/<n>/**              (copied as is: same SKILL.md format)
-    rules/<n>.md               -> .github/instructions/<n>.instructions.md  (`paths:` -> `applyTo:`)
-    CLAUDE.md                  -> .github/copilot-instructions.md    (only with `base`; see --only)
+Mapping (source -> <target>/...):
+    agents/<n>.md    -> .github/agents/<n>.agent.md                 (drops `model: inherit`, points
+                                                                     instruction-file references at Copilot's)
+    skills/<n>/**    -> .github/skills/<n>/**                       (copied as is: same SKILL.md format)
+    rules/<n>.md     -> .github/instructions/<n>.instructions.md    (`paths:` -> `applyTo:`)
+    CLAUDE.md        -> .github/copilot-instructions.md             (`base`)
+    all of the above -> plugin/  (`plugin`): an Agent Plugins 1.0 plugin
+        plugin/plugin.json, plugin/skills/<n>/**, plugin/com.github.copilot/agents/<n>.agent.md
 
+Default parts: agents, skills, rules. `base` and `plugin` are opt-in; `all` selects every part.
 Existing files are never overwritten unless --force is given. The kit itself is not modified.
-`base` is opt-in: it is not exported unless named in --only.
 
 --check generates into a temp dir and compares with <target> (exit 1 on any difference, missing
-or extra file under .github/{agents,skills,instructions}); it writes nothing. Used to keep the
-committed copilot/ folder in sync:
-    python3 scripts/export-copilot.py copilot --only agents,skills,rules,base --check
+or extra file in the exported parts); it writes nothing. Keeps the committed copilot/ in sync:
+    python3 scripts/export-copilot.py copilot --only all --check
 """
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -29,7 +30,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PARTS = ["agents", "skills", "rules"]
-ALL_PARTS = DEFAULT_PARTS + ["base"]
+ALL_PARTS = DEFAULT_PARTS + ["base", "plugin"]
+
+# Where each part lands under <target>; used by --check to scope the comparison.
+PART_PATHS = {
+    "agents": ".github/agents",
+    "skills": ".github/skills",
+    "rules": ".github/instructions",
+    "base": ".github/copilot-instructions.md",
+    "plugin": "plugin",
+}
+
+PLUGIN_MANIFEST = {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "ai-kit",
+    "description": "Portable agents and skills for everyday engineering work: code and back-end review, "
+                   "debugging, refactoring, commits and PRs, postmortems, migrations and more.",
+    "author": {"name": "eloriente"},
+    "repository": "https://github.com/eloriente/ai-kit",
+    "keywords": ["code-review", "backend", "agents", "skills"],
+}
 
 # Order matters: most specific first.
 INSTRUCTION_REFS = [
@@ -89,42 +109,52 @@ def write(dst, content, force, dry, log):
         dst.write_text(content, encoding="utf-8")
 
 
+def copy_skills(dst_root, force, dry, log):
+    for d in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
+        for f in sorted(p for p in d.rglob("*") if p.is_file()):
+            dst = dst_root / d.name / f.relative_to(d)
+            if dst.exists() and not force:
+                log.append(f"skip   {dst} (exists; use --force)")
+                continue
+            log.append(f"{'would copy' if dry else 'copy':<6} {dst}")
+            if not dry:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, dst)
+
+
+def write_agents(dst_root, force, dry, log):
+    for f in sorted((ROOT / "agents").glob("*.md")):
+        write(dst_root / f"{f.stem}.agent.md", convert_agent(f.read_text(encoding="utf-8")), force, dry, log)
+
+
 def generate(target, parts, force, dry, log):
     gh = target / ".github"
-
     if "agents" in parts:
-        for f in sorted((ROOT / "agents").glob("*.md")):
-            write(gh / "agents" / f"{f.stem}.agent.md", convert_agent(f.read_text(encoding="utf-8")), force, dry, log)
+        write_agents(gh / "agents", force, dry, log)
     if "skills" in parts:
-        for d in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
-            for f in sorted(p for p in d.rglob("*") if p.is_file()):
-                dst = gh / "skills" / d.name / f.relative_to(d)
-                if dst.exists() and not force:
-                    log.append(f"skip   {dst} (exists; use --force)")
-                    continue
-                log.append(f"{'would copy' if dry else 'copy':<6} {dst}")
-                if not dry:
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(f, dst)
+        copy_skills(gh / "skills", force, dry, log)
     if "rules" in parts:
         for f in sorted((ROOT / "rules").glob("*.md")):
             write(gh / "instructions" / f"{f.stem}.instructions.md", convert_rule(f.read_text(encoding="utf-8")), force, dry, log)
     if "base" in parts:
         write(gh / "copilot-instructions.md", rewrite_refs((ROOT / "CLAUDE.md").read_text(encoding="utf-8")), force, dry, log)
-
+    if "plugin" in parts:
+        pl = target / "plugin"
+        write(pl / "plugin.json", json.dumps(PLUGIN_MANIFEST, indent=2) + "\n", force, dry, log)
+        copy_skills(pl / "skills", force, dry, log)
+        write_agents(pl / "com.github.copilot" / "agents", force, dry, log)
 
 
 def compare(fresh, current, parts):
-    dirs = {"agents": ["agents"], "skills": ["skills"], "rules": ["instructions"], "base": []}
-    scopes = [d for p in parts for d in dirs[p]]
-    files = lambda base: {f.relative_to(base) for d in scopes for f in (base / d).rglob("*") if f.is_file()}
-    if "base" in parts:
-        files_extra = Path("copilot-instructions.md")
+    def files(base):
+        out = set()
+        for p in parts:
+            path = base / PART_PATHS[p]
+            out |= {f.relative_to(base) for f in path.rglob("*") if f.is_file()} if path.is_dir() else (
+                {path.relative_to(base)} if path.is_file() else set())
+        return out
+
     want, have = files(fresh), files(current)
-    if "base" in parts:
-        want.add(files_extra)
-        if (current / files_extra).exists():
-            have.add(files_extra)
     problems = [f"missing  {f}" for f in sorted(want - have)] + [f"extra    {f}" for f in sorted(have - want)]
     problems += [f"differs  {f}" for f in sorted(want & have) if (fresh / f).read_bytes() != (current / f).read_bytes()]
     print("\n".join(problems) if problems else "in sync")
@@ -141,6 +171,8 @@ def main():
     a = ap.parse_args()
 
     parts = [p.strip() for p in a.only.split(",") if p.strip()]
+    if parts == ["all"]:
+        parts = list(ALL_PARTS)
     bad = [p for p in parts if p not in ALL_PARTS]
     if bad:
         sys.exit(f"unknown part(s): {', '.join(bad)} (valid: {', '.join(ALL_PARTS)})")
@@ -150,7 +182,7 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             fresh = Path(tmp)
             generate(fresh, parts, True, False, [])
-            sys.exit(compare(fresh / ".github", a.target / ".github", parts))
+            sys.exit(compare(fresh, a.target, parts))
     log = []
     generate(a.target, parts, a.force, a.dry_run, log)
     print("\n".join(log))
