@@ -65,7 +65,7 @@ Pick only what you need (`agents/`, `skills/`, `instructions/`, `copilot-instruc
 | agents + skills | `plugin/` | Agent Plugins 1.0 plugin (`plugin.json`, `skills/`, `com.github.copilot/agents/`); listed by `.github/plugin/marketplace.json` |
 
 Caveats:
-- Based on GitHub's and VS Code's docs; not yet run in Copilot itself, so check it in your Copilot surface (VS Code, CLI, cloud agent). Custom agents are in public preview on some IDEs.
+- Tested via the plugin in the GitHub Copilot app (skills and agents load). The file copy, VS Code and CLI routes follow GitHub's docs but have not been run end to end, so check them in your surface. Custom agents are in public preview on some IDEs.
 - Read-only reviewers stay read-only only if Copilot honours the `tools` list; check it.
 - Rule templates keep their `[placeholder]` globs: edit them, as with the Claude version.
 - `repo-conventions` still generates `CLAUDE.md` and `.claude/rules/`; point it at `AGENTS.md` if you want those instead.

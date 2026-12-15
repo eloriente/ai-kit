@@ -80,7 +80,8 @@ Avoid keeping the same agent or skill both per project and in `~/.copilot/`: Cop
 
 ### Caveats
 
-- The plugin route is based on GitHub's docs (Agent Plugins 1.0 and marketplace format); it has not been installed in the real app. If the marketplace is rejected or the agents don't show up, fall back to Option B and tell us what you saw.
-- The Copilot app and custom agents in some IDEs are in preview, so menus and paths may change. This guide follows GitHub's current documentation; it has not been run end to end in the app.
+- The plugin route (Option A) has been installed and used in the GitHub Copilot app, with all skills and agents loading. Option B, the CLI and VS Code follow GitHub's docs but have not been run end to end.
+- If agents don't show up after an update, click **Update** in Customize (or reinstall the plugin) and open a new session; Copilot silently skips agents whose frontmatter is invalid YAML.
+- The Copilot app and custom agents in some IDEs are in preview, so menus and paths may change.
 - Copilot Free has a limited monthly allowance, which is enough to try a few agents.
 - Docs: [Customizing the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app), [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration).
