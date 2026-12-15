@@ -59,6 +59,15 @@ File `rules/<topic>.md` with optional `paths` globs in the frontmatter. They are
 - **Say what wasn't verified.** Every report lists checks that were run and those that weren't.
 - **English only** in the files; the agent replies in the user's language.
 
+## Keeping the kit exportable to Copilot
+
+`scripts/export-copilot.py` generates the committed `copilot/` folder mechanically (never edit it by hand), so new files should stay within what it handles:
+
+- Frontmatter in agents: `name`, `description`, `tools`, `model: inherit` only. Use tool names Copilot accepts as aliases (`Read`, `Glob`, `Grep`, `Bash`, `Edit`, `Write`, `WebSearch`, `WebFetch`).
+- Reference project guidance as `` `CLAUDE.md`, `.claude/rules/` `` (or `` `CLAUDE.md` `` alone): the exporter rewrites those spellings to `AGENTS.md` and `.github/instructions/`.
+- Rules: list globs under `paths:`; commas inside braces are fine (they are expanded).
+- Skills are copied as is, so keep `SKILL.md` to `name` and `description` in the frontmatter.
+
 ## Checklist before adding something
 
 - [ ] Doesn't duplicate an existing skill/agent (check the README roadmap); boundaries stated both ways.
@@ -67,4 +76,5 @@ File `rules/<topic>.md` with optional `paths` globs in the frontmatter. They are
 - [ ] Output format is explicit and omits empty sections.
 - [ ] No project-specific names, paths or secrets.
 - [ ] README roadmap updated.
+- [ ] `copilot/` regenerated and `--check` passes (commands in the README).
 - [ ] Tried on a real repo and the result matched the described behavior.

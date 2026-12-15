@@ -1,6 +1,6 @@
 # ai-kit
 
-A portable toolkit of agents, skills and instructions for Claude Code that improves a Software Engineer's daily workflow. Everything is project-agnostic: it discovers each repository's own conventions instead of assuming a stack.
+A portable toolkit of agents, skills and instructions for Claude Code (with an exporter for GitHub Copilot) that improves a Software Engineer's daily workflow. Everything is project-agnostic: it discovers each repository's own conventions instead of assuming a stack.
 
 ## Layout
 
@@ -10,6 +10,8 @@ ai-kit/
 ├── skills/            # Skills: one folder per skill, each with a SKILL.md
 ├── agents/            # Subagents: one .md file per agent
 ├── rules/             # Reusable, path-scoped rule templates
+├── copilot/           # Generated Copilot version (.github/...); do not edit by hand
+├── scripts/           # export-copilot.py: generates copilot/ from the sources
 └── docs/              # Authoring guide, design notes and decisions
 ```
 
@@ -31,6 +33,42 @@ mkdir -p <project>/.claude/skills && cp -r ai-kit/skills/repo-conventions <proje
 Agents work the same way: copy `agents/<name>.md` into `<project>/.claude/agents/`.
 
 `CLAUDE.md` is loaded on every session, so merge only the sections you want into the project's own `CLAUDE.md` (or `~/.claude/CLAUDE.md` for personal defaults).
+
+## Use with GitHub Copilot
+
+`copilot/` is a ready-to-use Copilot version of the kit, generated from the Claude sources by `scripts/export-copilot.py`. Copy it into your project:
+
+macOS / Linux:
+```bash
+cp -r ai-kit/copilot/.github/. <project>/.github/
+```
+
+PowerShell:
+```powershell
+Copy-Item -Recurse -Force ai-kit\copilot\.github\* <project>\.github\
+```
+
+Pick only what you need (`agents/`, `skills/`, `instructions/`, `copilot-instructions.md`) if you don't want everything.
+
+| Kit | In `copilot/.github/` | Conversion |
+|---|---|---|
+| `agents/<n>.md` | `agents/<n>.agent.md` | Drops `model: inherit`; `tools` keep Claude names (Copilot accepts them as aliases); `CLAUDE.md`/`.claude/rules/` references become `AGENTS.md`/`.github/instructions/` |
+| `skills/<n>/` | `skills/<n>/` | Copied as is (same `SKILL.md` format) |
+| `rules/<n>.md` | `instructions/<n>.instructions.md` | `paths:` becomes `applyTo:` (braces expanded) |
+| `CLAUDE.md` | `copilot-instructions.md` | Merge into the project's own file if it has one |
+
+Caveats:
+- Based on GitHub's and VS Code's docs; not yet run in Copilot itself, so check it in your Copilot surface (VS Code, CLI, cloud agent). Custom agents are in public preview on some IDEs.
+- Read-only reviewers stay read-only only if Copilot honours the `tools` list; check it.
+- Rule templates keep their `[placeholder]` globs: edit them, as with the Claude version.
+- `repo-conventions` still generates `CLAUDE.md` and `.claude/rules/`; point it at `AGENTS.md` if you want those instead.
+
+**Maintainers:** never edit `copilot/` by hand. After changing `agents/`, `skills/`, `rules/` or `CLAUDE.md`, regenerate and verify:
+
+```bash
+rm -rf copilot/.github && python3 scripts/export-copilot.py copilot --only agents,skills,rules,base
+python3 scripts/export-copilot.py copilot --only agents,skills,rules,base --check   # exit 1 if out of sync
+```
 
 ## Roadmap
 
