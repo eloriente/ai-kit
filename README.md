@@ -109,6 +109,7 @@ python3 scripts/export-copilot.py copilot --only all --check   # exit 1 if out o
 | Skill | `api-contract-check` | Spec vs code drift and breaking changes between contract versions | ✅ Done |
 | Rules | `api-design`, `database`, `error-handling-logging` | Back-end rule templates for `.claude/rules/` | ✅ Done |
 | Agent | `dependency-auditor` | Outdated, vulnerable, unused or risky dependencies and licenses | ✅ Done |
+| Skill | `feature-flow` | Task to reviewed, ready-to-commit change: implement, review, apply approved findings, draft commit text, with approval gates | ✅ Done |
 | Skill | `review-pipeline` | Picks the relevant reviewers for a diff, runs them in parallel and merges one prioritized report | ✅ Done |
 
 ## Authoring guidelines
