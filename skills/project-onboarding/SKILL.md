@@ -14,7 +14,7 @@ Give the user (and yourself) an accurate map of a repo in minutes. Explain, don'
 - **Top-down, then stop.** Go only as deep as the goal needs; check key files by name (tsconfig, env example, CI) rather than relying on depth-limited finds.
 - **Report, don't fix.** Suspicious code goes under Risks with `path:line` and `(inferred)`.
 - **Language:** reply in the user's language; keep code, paths and commands untranslated. Use the shell from the environment block for commands.
-- **Output in chat** unless asked to write a file (e.g. `docs/ONBOARDING.md`).
+- **Output in chat** unless asked to write a file (e.g. `docs/ONBOARDING.md`, or the project map in step 4).
 
 ## Step 0 — Scope
 Default *overview*. If you can't ask, assume overview and note it under open questions.
@@ -44,5 +44,13 @@ Overview target: ~400–600 words. Omit empty sections; don't pad. If the workin
 6. **Guardrails** — what's enforced (lint/CI/hooks) and existing guidance. Omit if none exists.
 7. **Risks** — observed facts that could bite: fragile areas, missing tests, inconsistencies, suspicious code.
 8. **Open questions** — what needs the user's input, plus assumptions.
+
+## Step 4 — Project map (optional, only on request or after the user agrees)
+A compact fact sheet that other agents read instead of re-exploring the repo, which saves tokens on every later run.
+- **Offer it** at the end of an overview or deep run; never write it unasked. It is the only file this skill may write.
+- **Where:** `.claude/project-map.md` (not loaded automatically; agents read it on demand). Use the repo's own location if one already exists.
+- **How:** fill [templates/project-map.template.md](templates/project-map.template.md) from what you verified in steps 1–2. Stamp it with the current commit (`git rev-parse --short HEAD`) and today's date. Keep it under ~60 lines; no secrets, no copied docs: link `CLAUDE.md`, ADRs and rules instead.
+- **Refresh:** if a map exists, check its stamp (`git log <sha>..HEAD --oneline`), update only what changed and restamp. Say what you changed.
+- **Don't commit it** unless the user asks; it is useful team-wide, so mention that they may want to.
 
 Definitions: *risk* = observed fact; *open question* = needs user input; *next step* = an action. End with 2–3 next steps (e.g. run `repo-conventions`, explore area X).

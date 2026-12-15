@@ -31,6 +31,21 @@ Single file `agents/<name>.md`.
 - Read-only by default: reviewers and advisors get `Read, Glob, Grep, Bash` (plus web tools only if needed). Grant `Write`/`Edit` only to agents that must change files.
 - Body: a one-line role, `Operating rules`, `Workflow`, an explicit `Output format`.
 
+### Conventions for review and analysis agents
+
+Learned from testing the back-end agents on a real repo. Each reviewer repeats these in its own "Operating rules", since an agent copied alone has no access to this guide.
+
+- **Scope order:** uncommitted changes first (including untracked files via `git status`), then the rest of the area.
+- **No project guidance:** if there is no `CLAUDE.md`, rules, ADRs or spec, say so under limits and use the code and framework defaults.
+- **Report size:** top 8 findings by severity, numbered continuously, near-duplicates merged; a brief mode (verdict and findings only) on request.
+- **Non-interactive runs:** state the assumption and continue instead of asking.
+- **Citations:** `path:line`, or `path:function` / lockfile entry when no stable line exists.
+- **Lanes:** one-line pointer to the sibling agent for anything outside the agent's scope.
+- **Unrelated changes:** if the uncommitted changes don't touch the requested area, say so in one line and move on to the area.
+- **Caller restrictions win:** read-only, no network, no benchmarks or a line budget from the caller override the agent's rules; list what was skipped.
+- **Compact form:** verdict and findings only; drop "Looks good" and "Questions" first; nits don't count toward the cap.
+- **Project map:** read `.claude/project-map.md` first if it exists (created by `project-onboarding`, step 4) and verify only what the agent relies on. This avoids every agent re-exploring the repo.
+
 ## Rules
 
 File `rules/<topic>.md` with optional `paths` globs in the frontmatter. They are **templates**: bracketed items (`[framework]`) are filled in per repo, preferably by `repo-conventions`, and rules the repo doesn't follow are deleted.

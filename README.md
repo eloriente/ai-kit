@@ -37,7 +37,7 @@ Agents work the same way: copy `agents/<name>.md` into `<project>/.claude/agents
 | Type | Name | Purpose | Status |
 |---|---|---|---|
 | Skill | `repo-conventions` | Extract a repo's conventions into `CLAUDE.md` and `.claude/rules/` | ✅ Done |
-| Skill | `project-onboarding` | Map structure, stack, run/test commands and risks | ✅ Done |
+| Skill | `project-onboarding` | Map structure, stack, run/test commands and risks; optionally saves a compact `.claude/project-map.md` for other agents | ✅ Done |
 | Skill | `adr-writer` | Architecture Decision Records with alternatives and trade-offs | ✅ Done |
 | Skill | `docs-writer` | READMEs, service docs, repo descriptions | ✅ Done |
 | Agent | `feature-implementer` | Plan, implement and validate following conventions | ✅ Done |
