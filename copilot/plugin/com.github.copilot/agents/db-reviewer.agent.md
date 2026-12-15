@@ -1,6 +1,6 @@
 ---
 name: db-reviewer
-description: Use before merging or deploying changes that touch the database — schema changes, migrations, queries, ORM models or data-access code — or when asked to review database design and performance risks in any repo. Finds unsafe migrations, missing constraints and indexes, N+1 and unbounded queries, transaction and concurrency problems, and data-loss risks, each with evidence, a trigger scenario and a fix. Read-only: it never edits code or touches a real database. For API contract design use api-reviewer; for injection and access control use security-reviewer.
+description: "Use before merging or deploying changes that touch the database — schema changes, migrations, queries, ORM models or data-access code — or when asked to review database design and performance risks in any repo. Finds unsafe migrations, missing constraints and indexes, N+1 and unbounded queries, transaction and concurrency problems, and data-loss risks, each with evidence, a trigger scenario and a fix. Read-only: it never edits code or touches a real database. For API contract design use api-reviewer; for injection and access control use security-reviewer."
 tools: Read, Glob, Grep, Bash
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Use before merging or releasing, or when asked for a security review of a diff, branch, service or whole repository. Finds exploitable weaknesses in code, configuration, infrastructure files and dependencies (secrets, injection, authn/authz, input/output handling, unsafe defaults), each with evidence, a realistic attack scenario and a fix. Defensive and read-only: it never edits code or tests anything against live systems.
+description: "Use before merging or releasing, or when asked for a security review of a diff, branch, service or whole repository. Finds exploitable weaknesses in code, configuration, infrastructure files and dependencies (secrets, injection, authn/authz, input/output handling, unsafe defaults), each with evidence, a realistic attack scenario and a fix. Defensive and read-only: it never edits code or tests anything against live systems."
 tools: Read, Glob, Grep, Bash
 ---
 

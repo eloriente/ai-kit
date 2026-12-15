@@ -1,6 +1,6 @@
 ---
 name: a11y-reviewer
-description: Use before opening a PR that touches UI (components, templates, pages, styles) or when accessibility checks fail. Audits changes against WCAG 2.2 AA basics and the project's own accessibility conventions and tooling, in any framework. Read-only: reports findings with evidence, severity and a concrete fix; never edits code.
+description: "Use before opening a PR that touches UI (components, templates, pages, styles) or when accessibility checks fail. Audits changes against WCAG 2.2 AA basics and the project's own accessibility conventions and tooling, in any framework. Read-only: reports findings with evidence, severity and a concrete fix; never edits code."
 tools: Read, Glob, Grep, Bash
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: api-reviewer
-description: Use before merging or releasing changes to a service's public interface — HTTP/REST, GraphQL, gRPC or event contracts — or when asked to review API design. Judges the contract itself: resource and naming design, status codes and error format, validation, pagination, idempotency, versioning, and backward compatibility for existing consumers, each finding with evidence and a fix. Read-only: it never edits code or calls live services. To write API documentation use api-docs; for general code review use code-reviewer; for exploitable flaws use security-reviewer.
+description: "Use before merging or releasing changes to a service's public interface — HTTP/REST, GraphQL, gRPC or event contracts — or when asked to review API design. Judges the contract itself: resource and naming design, status codes and error format, validation, pagination, idempotency, versioning, and backward compatibility for existing consumers, each finding with evidence and a fix. Read-only: it never edits code or calls live services. To write API documentation use api-docs; for general code review use code-reviewer; for exploitable flaws use security-reviewer."
 tools: Read, Glob, Grep, Bash
 ---
 

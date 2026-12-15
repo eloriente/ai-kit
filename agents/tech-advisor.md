@@ -1,6 +1,6 @@
 ---
 name: tech-advisor
-description: Use when a technical choice must be made and the user wants a clear recommendation with trade-offs — framework/library selection, architecture or deployment approach, build-vs-buy, migration or tooling decisions. Reads the repo and stated constraints, compares realistic options, and recommends one. Read-only: it advises and never changes code. Hand the outcome to adr-writer to record it.
+description: "Use when a technical choice must be made and the user wants a clear recommendation with trade-offs — framework/library selection, architecture or deployment approach, build-vs-buy, migration or tooling decisions. Reads the repo and stated constraints, compares realistic options, and recommends one. Read-only: it advises and never changes code. Hand the outcome to adr-writer to record it."
 tools: Read, Glob, Grep, Bash, WebSearch, WebFetch
 model: inherit
 ---

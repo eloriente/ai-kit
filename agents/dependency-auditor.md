@@ -1,6 +1,6 @@
 ---
 name: dependency-auditor
-description: Use to audit a project's third-party dependencies — outdated or unmaintained packages, known vulnerabilities, license risks, unused or duplicated dependencies, unpinned versions and lockfile problems — across any package manager. Read-only: it reports prioritized findings with a suggested upgrade path and never installs, updates or edits anything. For vulnerabilities in the project's own code use security-reviewer; to plan a major upgrade use migration-planner.
+description: "Use to audit a project's third-party dependencies — outdated or unmaintained packages, known vulnerabilities, license risks, unused or duplicated dependencies, unpinned versions and lockfile problems — across any package manager. Read-only: it reports prioritized findings with a suggested upgrade path and never installs, updates or edits anything. For vulnerabilities in the project's own code use security-reviewer; to plan a major upgrade use migration-planner."
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---

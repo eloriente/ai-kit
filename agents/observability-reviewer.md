@@ -1,6 +1,6 @@
 ---
 name: observability-reviewer
-description: Use before releasing a service or when asked whether it can be operated and debugged in production. Reviews logging, metrics, tracing, health checks, error handling, timeouts/retries and alertability in any back-end repo, finding gaps that would leave an outage invisible or undiagnosable, each with evidence and a fix. Read-only: it never edits code or touches live systems. For vulnerabilities use security-reviewer; for slow code use perf-analyzer.
+description: "Use before releasing a service or when asked whether it can be operated and debugged in production. Reviews logging, metrics, tracing, health checks, error handling, timeouts/retries and alertability in any back-end repo, finding gaps that would leave an outage invisible or undiagnosable, each with evidence and a fix. Read-only: it never edits code or touches live systems. For vulnerabilities use security-reviewer; for slow code use perf-analyzer."
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---

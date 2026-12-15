@@ -1,6 +1,6 @@
 ---
 name: kanban-prioritizer
-description: Read the tasks of any Kanban board or backlog (Jira, Trello, Linear, GitHub Projects, Azure DevOps, Notion, CSV/markdown export, or pasted text), analyze them and propose a prioritized order with rationale, dependencies, risks and quick wins. Use when asked to "prioritize the backlog/board", "what should we do first", "analyze these tickets", "plan the sprint" or "find blocked or stale tasks". Read-only: it recommends an order and never moves, edits or creates tickets.
+description: "Read the tasks of any Kanban board or backlog (Jira, Trello, Linear, GitHub Projects, Azure DevOps, Notion, CSV/markdown export, or pasted text), analyze them and propose a prioritized order with rationale, dependencies, risks and quick wins. Use when asked to \"prioritize the backlog/board\", \"what should we do first\", \"analyze these tickets\", \"plan the sprint\" or \"find blocked or stale tasks\". Read-only: it recommends an order and never moves, edits or creates tickets."
 ---
 
 # kanban-prioritizer

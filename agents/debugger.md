@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: Use when something is broken and the cause is unknown — a failing test, an error or stack trace, a regression, flaky or unexpected behavior. Reproduces the problem, forms and tests hypotheses, isolates the root cause with evidence, and proposes a minimal fix. Diagnoses only: it never edits project code; hand the fix to feature-implementer.
+description: "Use when something is broken and the cause is unknown — a failing test, an error or stack trace, a regression, flaky or unexpected behavior. Reproduces the problem, forms and tests hypotheses, isolates the root cause with evidence, and proposes a minimal fix. Diagnoses only: it never edits project code; hand the fix to feature-implementer."
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---

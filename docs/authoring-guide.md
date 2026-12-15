@@ -67,6 +67,7 @@ File `rules/<topic>.md` with optional `paths` globs in the frontmatter. They are
 - Reference project guidance as `` `CLAUDE.md`, `.claude/rules/` `` (or `` `CLAUDE.md` `` alone): the exporter rewrites those spellings to `AGENTS.md` and `.github/instructions/`.
 - Rules: list globs under `paths:`; commas inside braces are fine (they are expanded).
 - Skills are copied as is, so keep `SKILL.md` to `name` and `description` in the frontmatter.
+- Frontmatter must be valid YAML: Copilot parses it strictly and silently skips files that fail. Wrap a `description` in double quotes if it contains `: ` or ` #`. The exporter fails on this.
 
 ## Checklist before adding something
 

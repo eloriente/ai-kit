@@ -68,6 +68,16 @@ def split_frontmatter(text):
     return m.group(1), m.group(2)
 
 
+def lint_frontmatter(path):
+    """Copilot parses frontmatter as strict YAML; Claude Code tolerates more. Fail on an unquoted
+    scalar that contains ': ' or ' #' (e.g. a description with a colon), which strict parsers reject."""
+    fm, _ = split_frontmatter(path.read_text(encoding="utf-8"))
+    for line in fm.splitlines():
+        m = re.match(r"^[A-Za-z][\w-]*:\s+(?![\"'\[{|>&*!])(.+)$", line)
+        if m and re.search(r":\s|\s#", m.group(1)):
+            sys.exit(f"{path.relative_to(ROOT)}: invalid YAML (quote the value): {line[:80]}...")
+
+
 def expand_braces(glob):
     """`a.{x,y}.*` -> [`a.x.*`, `a.y.*`] (applyTo is comma-separated, so braces can't stay)."""
     m = re.search(r"\{([^{}]*)\}", glob)
@@ -128,6 +138,8 @@ def write_agents(dst_root, force, dry, log):
 
 
 def generate(target, parts, force, dry, log):
+    for f in sorted((ROOT / "agents").glob("*.md")) + sorted((ROOT / "skills").glob("*/SKILL.md")):
+        lint_frontmatter(f)
     gh = target / ".github"
     if "agents" in parts:
         write_agents(gh / "agents", force, dry, log)

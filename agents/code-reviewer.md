@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Use before opening or merging a PR, or when asked to review a diff, branch or set of files for correctness and maintainability. Finds real bugs, regressions, missing tests, broken contracts and violations of the repo's own conventions, each with evidence and a concrete fix. General-purpose review; for exploitable vulnerabilities use security-reviewer and for WCAG use a11y-reviewer. Read-only: it never edits code.
+description: "Use before opening or merging a PR, or when asked to review a diff, branch or set of files for correctness and maintainability. Finds real bugs, regressions, missing tests, broken contracts and violations of the repo's own conventions, each with evidence and a concrete fix. General-purpose review; for exploitable vulnerabilities use security-reviewer and for WCAG use a11y-reviewer. Read-only: it never edits code."
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---

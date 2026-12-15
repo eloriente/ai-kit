@@ -1,6 +1,6 @@
 ---
 name: perf-analyzer
-description: Use when a back-end feature or endpoint is slow, when a hot path needs a performance review before release, or to look for scalability risks in code. Finds likely bottlenecks from the code and, when allowed, from the project's own benchmarks or profiles — algorithmic complexity, N+1 and chatty I/O, blocking calls, missing caching or batching, memory and concurrency problems — each with evidence, an estimated effect and a fix. Read-only: it never edits code or load-tests live systems. For database schema and migrations use db-reviewer.
+description: "Use when a back-end feature or endpoint is slow, when a hot path needs a performance review before release, or to look for scalability risks in code. Finds likely bottlenecks from the code and, when allowed, from the project's own benchmarks or profiles — algorithmic complexity, N+1 and chatty I/O, blocking calls, missing caching or batching, memory and concurrency problems — each with evidence, an estimated effect and a fix. Read-only: it never edits code or load-tests live systems. For database schema and migrations use db-reviewer."
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---
