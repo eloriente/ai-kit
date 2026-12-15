@@ -1,6 +1,6 @@
 ---
 name: feature-flow
-description: "Take a task from request to a reviewed, ready-to-commit change: clarify it, plan, implement with feature-implementer, review with review-pipeline, apply the findings you approve, then draft the commit and PR text. Use when asked to \"implement this task\", \"build this feature end to end\", \"take this ticket from start to finish\" or \"implement and review it\". Not for a quick one-file edit (use feature-implementer directly), not for a review only (use review-pipeline) and not for choosing between options (use tech-advisor). Human approval gates; never commits or pushes."
+description: "Take a task from request to a reviewed, ready-to-commit change: clarify, plan, implement, review, apply the findings you approve, draft the commit text. Use for \"implement this task end to end\" or \"implement and review it\". Not for a quick one-file edit (feature-implementer), a review only (review-pipeline) or choosing between options (tech-advisor). Approval gates; never commits or pushes."
 ---
 
 # feature-flow

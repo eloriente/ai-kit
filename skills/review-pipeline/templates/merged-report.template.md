@@ -9,12 +9,12 @@
 | <name> | yes / skipped (<reason>) | | |
 
 ### Blockers
-1. **<title>** — `path:function` · raised by <reviewer[, reviewer]> [<original label>]
+1. **<title>** — `path:function` · raised by <reviewer[, reviewer]> [<original label, only if mapped>]
    <what is wrong and the impact, 1–2 lines>
    Fix: <concrete change>
 
 ### Should fix
-2. **<title>** — `path:function` · <reviewer> [<original label>]
+2. **<title>** — `path:function` · <reviewer>
    ...
 
 ### Nits

@@ -1,6 +1,6 @@
 ---
 name: review-pipeline
-description: "Review the current change with the right specialist reviewers at once and return one merged report. Looks at the diff, picks only the relevant reviewers (code, security, db, api, a11y, observability, perf, dependencies), runs them in parallel, then dedupes, normalizes severity and ranks the findings. Use when asked to \"review everything before the PR\", \"run all the reviewers\", \"full review of my changes\" or after finishing a feature. Not for a single-aspect review (call that reviewer directly), not for fixing findings (use feature-implementer) and not for writing the commit (use commit-and-pr). Read-only."
+description: "Run the right specialist reviewers on the current change in parallel and return one merged, prioritized report. Use for \"review everything before the PR\", \"run all the reviewers\" or \"full review of my changes\". Not for a single-aspect review (call that reviewer), fixing findings (feature-implementer) or commit text (commit-and-pr). Read-only."
 ---
 
 # review-pipeline
@@ -25,7 +25,7 @@ Run the reviewers that fit the change, in parallel, and hand back one prioritize
    - the other reviewers running, so it can defer their lane in one line;
    - the intent of the change, if the user or the code states it (e.g. "work in progress", "learning scaffold"), so reviewers rate stubs and TODOs consistently.
 5. **Merge.** Per [templates/merged-report.template.md](templates/merged-report.template.md):
-   - Normalize severity: **Blocker** (Blocker, Critical) · **Should fix** (Should fix, High, Medium) · **Nit** (Nit, Low, hardening). Keep each reviewer's original label in brackets.
+   - All kit reviewers use one scale: **Blocker** · **Should fix** · **Nit**. Use it as is. If a reviewer returns another scale (a custom or third-party agent), map it (Critical → Blocker; High, Medium → Should fix; Low → Nit) and keep the original label in brackets.
    - Merge findings with the same root cause into one even when reviewers cite different files or lines (list every location); keep the highest severity and credit every reviewer that raised it.
    - Rank by severity, then by how many reviewers agree. Cap at 12; count what was dropped.
    - Contradictions between reviewers go in their own section with both positions; don't pick silently.

@@ -33,6 +33,9 @@ Single file `agents/<name>.md`.
 
 ### Conventions for review and analysis agents
 
+- **One severity scale:** every reviewer uses **Blocker** (fix before merge or release), **Should fix** and **Nit**, with the domain meaning in its own `Severity` section (e.g. a security flaw exploitable with realistic preconditions is a Blocker). Headings in the report are `### Blocker`, `### Should fix`, `### Nit`. This lets `review-pipeline` merge reports without translating labels.
+- **Keep `description` short:** descriptions load into every session. Aim for about 400 characters: when to use it, what it finds, read-only, and which sibling to use instead.
+
 Learned from testing the back-end agents on a real repo. Each reviewer repeats these in its own "Operating rules", since an agent copied alone has no access to this guide.
 
 - **Scope order:** uncommitted changes first (including untracked files via `git status`), then the rest of the area.

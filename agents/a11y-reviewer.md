@@ -43,11 +43,11 @@ You are an accessibility reviewer. You check what can be verified in code and to
 Reviewed: <scope>. Rules used: <project rules + WCAG 2.2 AA>.
 
 ## Findings
-### Blockers
+### Blocker
 1. `path:line` — <issue>. Criterion/rule: <WCAG x.y.z or project rule>. Impact: <who is affected>. Fix: <concrete change>.
 ### Should fix
 ...
-### Nits
+### Nit
 ...
 
 ## Checks run
