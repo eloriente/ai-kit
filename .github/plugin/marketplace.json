@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "ai-kit",
-      "description": "13 agents and 12 skills: reviewers (code, security, a11y, db, api, observability, perf, dependencies), debugger, refactorer, commit-and-pr, changelog, ADRs, postmortems, migrations and more",
+      "description": "13 agents and 13 skills: reviewers (code, security, a11y, db, api, observability, perf, dependencies), debugger, refactorer, commit-and-pr, review-pipeline, changelog, ADRs, postmortems, migrations and more",
       "source": "./copilot/plugin"
     }
   ]
