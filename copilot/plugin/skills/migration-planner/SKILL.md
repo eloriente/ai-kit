@@ -8,7 +8,7 @@ description: Plan a migration or major upgrade (framework or library major versi
 Turn "we need to move from A to B" into an ordered, reversible, verifiable plan grounded in the repo.
 
 ## Principles
-- **Plan, don't execute.** No edits to project code, installs or upgrades. Read-only inspection and the project's own checks only. Hand execution to `feature-implementer` or `refactorer` step by step.
+- **Plan, don't execute.** No edits to project code, installs or upgrades. Read-only inspection and the project's own checks only. Hand execution to `implement-feature` or `refactorer` step by step.
 - **Ground in the repo.** Inventory real usage (imports, config, scripts, CI, Docker, docs) with search and counts. Never guess what is affected.
 - **Facts from official sources.** Breaking changes come from the target's release notes or migration guide (read the docs, cite the URL and version). Not available → mark `(unverified)` instead of recalling from memory.
 - **Small reversible steps.** Each step leaves the repo green and can be reverted alone. Prefer incremental paths (compat layers, codemods, dual running) over big bangs; say when a big bang is unavoidable.

@@ -1,6 +1,6 @@
 ---
 name: repo-conventions
-description: Discover and document a repository's real conventions (structure, naming, code style, testing, CI, forbidden patterns) and generate or audit a concise CLAUDE.md plus path-scoped .claude/rules/ files. Use when onboarding Claude to a repo, when CLAUDE.md is missing or outdated, when asked to "adapt to the project's conventions", or before building agents that must follow the repo's rules.
+description: "Discover a repo's real conventions and generate or audit its CLAUDE.md and path-scoped .claude/rules/. Use when CLAUDE.md is missing or outdated, when asked to \"adapt to the project's conventions\", or before building agents that must follow them."
 ---
 
 # repo-conventions
@@ -16,7 +16,7 @@ Turn what a repository *actually does* into instructions Claude can follow. Evid
 - **Never enumerate what can be globbed.** Point to the directory instead of listing components, routes, etc.; lists rot.
 - **Short and actionable.** Root `CLAUDE.md` ≤ ~150 lines; rule files ≤ ~60 lines each; details go in rules.
 - **Never overwrite silently.** Merge, and always produce a diff summary.
-- **Read-only discovery.** Verify commands by grepping manifests/CI. Do not run builds or installs.
+- **Read-only discovery.** Verify commands by grepping manifests/CI; no builds or installs.
 
 ## Step 0 — Pick the mode and constraints
 - **Audit mode** (a good `CLAUDE.md` exists): output a *claims vs. reality* table first, fix stale/duplicated parts, add only what's missing. Much cheaper than regenerating.
@@ -40,7 +40,7 @@ Record each finding as `rule → evidence → enforced|habitual`.
 Only contradictions or gaps that change the rules (competing patterns, legacy vs. new). Interactive: ask in one batch. Unattended: default to the pattern in the most recently modified code (`git log -1 --format=%cd -- <path>`) and log it as an open question.
 
 ## Step 3 — Generate or merge
-Use [templates/CLAUDE.template.md](templates/CLAUDE.template.md) and [templates/rule.template.md](templates/rule.template.md). Omit sections with nothing real to say and strip all template comments/placeholders. Write in English.
+Use [templates/CLAUDE.template.md](templates/CLAUDE.template.md) and [templates/rule.template.md](templates/rule.template.md). Omit empty sections; strip template comments/placeholders.
 
 - `CLAUDE.md` (root): purpose, stack, commands, structure map, conventions, workflows, git, pointers to rules.
 - `.claude/rules/<topic>.md`: one per area with distinct conventions, scoped with `paths:` (e.g. `src/**/*.{ts,tsx}`) so it loads only when relevant.

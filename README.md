@@ -85,10 +85,10 @@ python3 scripts/export-copilot.py copilot --only all --check   # exit 1 if out o
 | Skill | `project-onboarding` | Map structure, stack, run/test commands and risks; optionally saves a compact `.claude/project-map.md` for other agents | ✅ Done |
 | Skill | `adr-writer` | Architecture Decision Records with alternatives and trade-offs | ✅ Done |
 | Skill | `docs-writer` | READMEs, service docs, repo descriptions | ✅ Done |
-| Agent | `feature-implementer` | Plan, implement and validate following conventions | ✅ Done |
-| Agent | `tech-advisor` | Compare options with trade-offs and a clear recommendation | ✅ Done |
+| Skill | `implement-feature` | Plan, implement and validate following conventions | ✅ Done |
+| Skill | `tech-advisor` | Compare options with trade-offs and a clear recommendation | ✅ Done |
 | Agent | `a11y-reviewer` | Audit UI changes against WCAG 2.2 AA and project a11y rules | ✅ Done |
-| Agent | `test-writer` | Write tests in the repo's own framework and style | ✅ Done |
+| Skill | `write-tests` | Write tests in the repo's own framework and style | ✅ Done |
 | Agent | `security-reviewer` | Defensive review of code, config, infra and dependencies | ✅ Done |
 | Agent | `code-reviewer` | General diff review: correctness, regressions, tests, conventions | ✅ Done |
 | Agent | `debugger` | Reproduce, isolate the root cause and propose a minimal fix | ✅ Done |

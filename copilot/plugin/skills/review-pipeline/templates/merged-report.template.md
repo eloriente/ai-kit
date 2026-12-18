@@ -28,4 +28,4 @@
 
 ### Suggested next steps
 1. Fix #<n> and #<n> first (<why>).
-2. <apply fixes with feature-implementer / run commit-and-pr when clean>
+2. <apply fixes with implement-feature / run commit-and-pr when clean>

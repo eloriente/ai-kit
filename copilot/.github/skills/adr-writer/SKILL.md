@@ -1,6 +1,6 @@
 ---
 name: adr-writer
-description: Write, review, supersede or index Architecture Decision Records (ADRs) that capture a technical decision with its context, alternatives, trade-offs and consequences. Use when a significant technical choice is made or about to be made (framework, library, architecture, infrastructure, process), when asked to "document this decision", or to review/fix an existing ADR.
+description: "Write, review, supersede or index Architecture Decision Records. Use when a significant technical choice is made or needs documenting (\"document this decision\"), or to review or fix an existing ADR."
 ---
 
 # adr-writer

@@ -1,6 +1,6 @@
 ---
 name: docs-writer
-description: Write or update accurate technical documentation grounded in the code — project READMEs, README entries for a service/module/folder, per-module docs, and short repo descriptions. Use when asked to document a project, folder, service or feature, to add or fix a README section, or to write a GitHub repo description. Not for decision records (use adr-writer) or for generating CLAUDE.md (use repo-conventions).
+description: "Write or update code-grounded documentation: project READMEs, module/service docs, repo descriptions. Use when asked to document a project, folder, service or feature. Not for decision records (adr-writer) or CLAUDE.md (repo-conventions)."
 ---
 
 # docs-writer
@@ -12,7 +12,7 @@ Documentation that a newcomer can follow and that stays true to the code.
 - **Verify commands.** Each repo-specific command must exist in a manifest, script, compose file or Makefile. Standard tool commands (e.g. `docker compose logs`) are allowed. Don't run builds or installs just to document.
 - **Code is the source of truth.** When docs and code disagree, document the code, mark the spot `TODO(conflict)`, and report it. If the code itself is broken (e.g. invalid YAML), document what it clearly intends, flag it, and don't fix it unasked.
 - **Match the repo.** Reuse its README structure, heading style, tone and link conventions; add to existing docs rather than restructuring them. Don't duplicate content: a short summary in the parent README, detail beside the code.
-- **Language.** Follow the language of the majority of existing docs (none → English) and translate template headings accordingly. Reply to the user in their language.
+- **Language.** Follow the majority language of existing docs (none → English); translate template headings.
 - **Secrets.** Document variable *names* and where they're set; never values, default passwords or tokens. If no `.env.example` exists, say so and list the names found in code/compose.
 - **Don't enumerate what can be globbed.** Point to directories.
 - **Only sourced sections.** Operations, troubleshooting and similar sections appear only if derivable from the repo; otherwise omit them or add a `TODO`.

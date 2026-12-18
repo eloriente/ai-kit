@@ -1,6 +1,6 @@
 ---
 name: review-pipeline
-description: "Run the right specialist reviewers on the current change in parallel and return one merged, prioritized report. Use for \"review everything before the PR\", \"run all the reviewers\" or \"full review of my changes\". Not for a single-aspect review (call that reviewer), fixing findings (feature-implementer) or commit text (commit-and-pr). Read-only."
+description: "Run the right specialist reviewers on the current change in parallel and return one merged, prioritized report. Use for \"review everything before the PR\", \"run all the reviewers\" or \"full review of my changes\". Not for a single-aspect review (call that reviewer), fixing findings (implement-feature) or commit text (commit-and-pr). Read-only."
 ---
 
 # review-pipeline
@@ -30,7 +30,7 @@ Run the reviewers that fit the change, in parallel, and hand back one prioritize
    - Rank by severity, then by how many reviewers agree. Cap at 12; count what was dropped.
    - Contradictions between reviewers go in their own section with both positions; don't pick silently.
    - Verdict: any Blocker → **Do not merge**; else any Should fix → **Merge after fixes**; else **Looks good**.
-6. **Suggest next steps.** Which findings to fix first and in what order, plus a pointer: `feature-implementer` to apply fixes, `commit-and-pr` once clean. Don't start either.
+6. **Suggest next steps.** Which findings to fix first and in what order, plus a pointer: `implement-feature` to apply fixes, `commit-and-pr` once clean. Don't start either.
 
 ## Report
 Use the template. Always include: reviewers run and skipped (with reasons), what was not covered (missing agents, unreadable files, a reviewer that failed), and the per-reviewer verdicts so the user can drill into one.

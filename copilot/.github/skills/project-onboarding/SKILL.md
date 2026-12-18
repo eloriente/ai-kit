@@ -1,6 +1,6 @@
 ---
 name: project-onboarding
-description: Build a fast, verified mental model of an unfamiliar repository and explain it — purpose, stack, structure, entry points, how to run and test it, current state, and risks. Use when the user asks "do you understand this project?", "explain the structure/architecture", when joining or revisiting a codebase, or before planning work in a repo you haven't seen. Explains; for generating CLAUDE.md/rules use repo-conventions instead.
+description: "Explain an unfamiliar repository: purpose, stack, structure, run/test commands, current state and risks. Use for \"do you understand this project?\", \"explain the structure\", or before planning work in a repo you haven't seen. Explains only; for CLAUDE.md/rules use repo-conventions."
 ---
 
 # project-onboarding
@@ -13,7 +13,6 @@ Give the user (and yourself) an accurate map of a repo in minutes. Explain, don'
 - **Exclude noise** from trees and searches: `node_modules`, `dist`, `build`, `.git`, generated files.
 - **Top-down, then stop.** Go only as deep as the goal needs; check key files by name (tsconfig, env example, CI) rather than relying on depth-limited finds.
 - **Report, don't fix.** Suspicious code goes under Risks with `path:line` and `(inferred)`.
-- **Language:** reply in the user's language; keep code, paths and commands untranslated. Use the shell from the environment block for commands.
 - **Output in chat** unless asked to write a file (e.g. `docs/ONBOARDING.md`, or the project map in step 4).
 
 ## Step 0 — Scope

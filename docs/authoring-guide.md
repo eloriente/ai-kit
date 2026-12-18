@@ -11,7 +11,7 @@ How to add agents, skills and rules to ai-kit so they stay consistent. Complemen
 | A standing instruction for certain files | **Rule** (`rules/`) | Path-scoped; always applies when matching files are touched |
 | A default for every session | `CLAUDE.md` | Loaded each session; keep it short |
 
-Rule of thumb: if it reads files and reports (reviews, diagnosis), make it a read-only agent; if it produces a document from a template, make it a skill.
+Rule of thumb: if it reads files and reports (reviews, diagnosis), make it a read-only agent; if it produces a document from a template, make it a skill. Work that needs the conversation context or user iteration (implementing, advising, writing tests) is also a skill; `feature-flow` chains those skills in the main conversation and delegates only the reviews to agents.
 
 ## Skills
 
